@@ -1,0 +1,1 @@
+# cloth-shop-pos
