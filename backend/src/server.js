@@ -2,6 +2,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import itemRoutes from './routes/itemRoutes.js'; // <-- 1. Import item routes
 
 // Load environment variables
 dotenv.config();
@@ -11,7 +12,10 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
-app.use(express.json()); // Allows us to parse incoming JSON data in requests
+app.use(express.json());
+
+// Routes Middleware
+app.use('/api/items', itemRoutes); // <-- 2. Mount item routes onto the application
 
 // Test Route
 app.get('/', (req, res) => {
@@ -23,7 +27,6 @@ mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
     console.log('Successfully connected to MongoDB Database.');
-    // Start listening only after the DB connection is successful
     app.listen(PORT, () => {
       console.log(`Server is running smoothly on port ${PORT}`);
     });
