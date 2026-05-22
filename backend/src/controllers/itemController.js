@@ -92,3 +92,45 @@ export const getAllItems = async (req, res) => {
     res.status(500).json({ message: 'Server error fetching inventory.', error: error.message });
   }
 };
+
+// @desc    Update only the stock quantity of an item
+// @route   PUT /api/items/:id/stock
+export const updateStockQuantity = async (req, res) => {
+  try {
+    const { stockQuantity } = req.body;
+    
+    if (stockQuantity === undefined || stockQuantity < 0) {
+      return res.status(400).json({ message: 'Valid stock quantity is required.' });
+    }
+
+    const updatedItem = await Item.findByIdAndUpdate(
+      req.params.id,
+      { stockQuantity: Number(stockQuantity) },
+      { new: true } // Returns the newly modified document
+    );
+
+    if (!updatedItem) {
+      return res.status(404).json({ message: 'Inventory item not found.' });
+    }
+
+    res.status(200).json(updatedItem);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error updating stock volume.', error: error.message });
+  }
+};
+
+// @desc    Delete a product from inventory permanently
+// @route   DELETE /api/items/:id
+export const deleteItem = async (req, res) => {
+  try {
+    const deletedItem = await Item.findByIdAndDelete(req.params.id);
+    
+    if (!deletedItem) {
+      return res.status(404).json({ message: 'Inventory item not found.' });
+    }
+
+    res.status(200).json({ message: 'Item permanently deleted from registry.' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error discarding item records.', error: error.message });
+  }
+};
