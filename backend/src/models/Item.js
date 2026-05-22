@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const itemSchema = new mongoose.Schema(
   {
@@ -10,7 +10,11 @@ const itemSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ['Clothes', 'Caps', 'Perfumes', 'Others'], // Limits choices to your categories
+      enum: ["Clothes", "Caps", "Perfumes", "Others"], // Limits choices to your categories
+    },
+    image: {
+      type: String, // Storing the image directly as a Base64 text string
+      default: "",
     },
     price: {
       type: Number,
@@ -30,8 +34,8 @@ const itemSchema = new mongoose.Schema(
       trim: true,
     },
   },
-  { timestamps: true } // Automatically manages createdAt and updatedAt fields
+  { timestamps: true }, // Automatically manages createdAt and updatedAt fields
 );
 
-const Item = mongoose.model('Item', itemSchema);
+const Item = mongoose.model("Item", itemSchema);
 export default Item;

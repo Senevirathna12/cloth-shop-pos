@@ -2,28 +2,58 @@ import Item from '../models/Item.js';
 
 // @desc    Create a new item and generate its unique barcode
 // @route   POST /api/items
+// export const createItem = async (req, res) => {
+//   try {
+//     const { name, category, price, stockQuantity } = req.body;
+
+//     // 1. Basic Validation
+//     if (!name || !category || !price) {
+//       return res.status(400).json({ message: 'Please fill in all required fields.' });
+//     }
+
+//     // 2. Generate a Unique Barcode String
+//     // We use a prefix based on the category + a unique timestamp to ensure uniqueness
+//     const categoryPrefix = category.substring(0, 3).toUpperCase(); // e.g., CLO, CAP, PER
+//     const uniqueTimestamp = Date.now().toString().slice(-8); // Grabs the last 8 digits of the current time
+//     const generatedBarcode = `${categoryPrefix}${uniqueTimestamp}`;
+
+//     // 3. Create the item in the database
+//     const newItem = new Item({
+//       name,
+//       category,
+//       price,
+//       stockQuantity: stockQuantity || 0,
+//       barcode: generatedBarcode,
+//     });
+
+//     const savedItem = await newItem.save();
+//     res.status(201).json(savedItem);
+//   } catch (error) {
+//     res.status(500).json({ message: 'Server error while creating item.', error: error.message });
+//   }
+// };
+
 export const createItem = async (req, res) => {
   try {
-    const { name, category, price, stockQuantity } = req.body;
+    // 1. Extract image along with other fields
+    const { name, category, price, stockQuantity, image } = req.body;
 
-    // 1. Basic Validation
     if (!name || !category || !price) {
       return res.status(400).json({ message: 'Please fill in all required fields.' });
     }
 
-    // 2. Generate a Unique Barcode String
-    // We use a prefix based on the category + a unique timestamp to ensure uniqueness
-    const categoryPrefix = category.substring(0, 3).toUpperCase(); // e.g., CLO, CAP, PER
-    const uniqueTimestamp = Date.now().toString().slice(-8); // Grabs the last 8 digits of the current time
+    const categoryPrefix = category.substring(0, 3).toUpperCase();
+    const uniqueTimestamp = Date.now().toString().slice(-8);
     const generatedBarcode = `${categoryPrefix}${uniqueTimestamp}`;
 
-    // 3. Create the item in the database
+    // 2. Pass the image text string directly into the initialization block
     const newItem = new Item({
       name,
       category,
       price,
       stockQuantity: stockQuantity || 0,
       barcode: generatedBarcode,
+      image: image || "" // Saves the text string safely inside MongoDB
     });
 
     const savedItem = await newItem.save();
